@@ -3,7 +3,7 @@ const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(
 const pg=await b.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});pg.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').slice(0,300)));
 await pg.route('**/three.min.js',r=>r.fulfill({path:'node_modules/three/build/three.min.js',contentType:'text/javascript'}));
 await pg.addInitScript(()=>{const o=window.setTimeout;window.setTimeout=(f,t,...a)=>t===30||t===200?0:o(f,t,...a)});
-pg.setDefaultTimeout(6000);await pg.goto('file://'+require('path').resolve('../index.html'));
+pg.setDefaultTimeout(6000);await pg.goto('file://'+require('path').resolve('../index.html'));await pg.click('#t-plan');
 const va=async(id,part)=>{await pg.evaluate(i=>{location.hash=i},id);await pg.waitForFunction(i=>document.querySelector(`[data-p=${i}]`).getAttribute('aria-pressed')==='true',id);if(part)await pg.click(`#parts [data-i="${part}"]`)};
 const met=async(i,t,n)=>{const s=`#cotes [data-i="${i}"][data-t="${t}"]`;await pg.fill(s,String(n));await pg.press(s,'Enter');await pg.waitForTimeout(60);return[await pg.inputValue(s),await pg.textContent('#suivi')]};
 const etat=async()=>pg.evaluate(()=>({H:document.querySelector('#nH').value,D:document.querySelector('#nD').value,ch:[...document.querySelectorAll('#lch li')].map(l=>[...l.querySelectorAll('span b')].map(x=>x.textContent).join('+')+'='+l.querySelector('p b').textContent)}));

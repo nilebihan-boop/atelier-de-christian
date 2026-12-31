@@ -5,7 +5,7 @@ const open=async(docs,vp,noClaude)=>{const c=await b.newContext({viewport:vp||{w
 await pg.route('**/three.min.js',r=>r.fulfill({path:'node_modules/three/build/three.min.js',contentType:'text/javascript'}));if(!noClaude)await pg.addInitScript(mock,docs);await pg.goto('file://'+require('path').resolve('../index.html'));return pg};
 const st=pg=>pg.evaluate(()=>JSON.parse(localStorage.getItem('carnet-tournage-1')));
 if(part==0){// synchronisation entre deux appareils
- const A=await open({});await A.waitForTimeout(600);await A.click('#garder');await A.evaluate(()=>document.querySelector('[data-p=etabli]').click());await A.click('#garder');await A.fill('#p-long','2500');await A.press('#p-long','Tab');await A.waitForTimeout(2200);
+ const A=await open({});await A.waitForTimeout(600);await A.click('#garder');await A.evaluate(()=>document.querySelector('[data-p=etabli]').click());await A.click('#garder');await A.click('#t-bois');await A.fill('#p-long','2500');await A.press('#p-long','Tab');await A.waitForTimeout(2200);
  const d=await A.evaluate(()=>window.__docs);const k=Object.keys(d||{})[0];console.log('A',k,d[k].fav,d[k].pl,await A.textContent('#sync'));
  const B=await open(d);await B.click('[data-p=toupie]');await B.click('#garder');await B.waitForTimeout(2400);const sB=await st(B),dB=(await B.evaluate(()=>window.__docs));console.log('B local',sB.fav,sB.pl,'en ligne',dB[k].fav);
  const mal={};mal[k]={v:{bol:{H:'<img src=x onerror=alert(1)>',D:99999}},fav:['x"><b>','bol'],bp:{bol:'__proto__'},fait:{bol:['a',1]},t:5e12,m:{swing:'x'},pl:null};const C=await open(mal);await C.waitForTimeout(700);const sC=await st(C);console.log('C filtre',JSON.stringify([sC.v,sC.fav,sC.bp,sC.fait,sC.m,sC.pl]));

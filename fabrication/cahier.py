@@ -36,13 +36,13 @@ for i,n,r in f:
     c.setFillColor('#12302f');c.setFont('corps',12);c.drawString(x,y,n);c.setFont('gras',12);c.drawRightString(x+88*mm,y,str(p));c.setStrokeColor('#cddad6');c.setLineWidth(.6);c.line(x,y-2.2*mm,x+88*mm,y-2.2*mm);c.linkAbsolute('',f'p{i}',(x,y-2*mm,x+88*mm,y+5*mm)) if 0 else None
     y-=7.2*mm;pages.append(p);p+=len(r.pages)
     assert y>20*mm
-car=PdfReader('../carnet-reglage-machines.pdf');y-=5*mm;c.setFillColor('#a8480a');c.setFont('titre',18);c.drawString(x,y,'Machines');y-=9*mm;c.setFillColor('#12302f');c.setFont('corps',12);c.drawString(x,y,'Régler les machines');c.setFont('gras',12);c.drawRightString(x+88*mm,y,str(p));c.line(x,y-2.2*mm,x+88*mm,y-2.2*mm);p+=len(car.pages)
+car=PdfReader('../carnet-reglage-machines.pdf');y-=5*mm;c.setFillColor('#a8480a');c.setFont('titre',18);c.drawString(x,y,'Machines');y-=9*mm;c.setFillColor('#12302f');c.setFont('corps',12);c.drawString(x,y,'Machines et bois sec');c.setFont('gras',12);c.drawRightString(x+88*mm,y,str(p));c.line(x,y-2.2*mm,x+88*mm,y-2.2*mm);p+=len(car.pages)
 assert y>25*mm
 c.setFillColor('#54706d');c.setFont('corps',9.5)
 for k,t in enumerate(["Cotes calculées, jamais essayées en atelier : relire le plan et faire un montage à blanc avant de coller.","Bois compté pour des planches de 2000 × 200 mm, dans l'essence conseillée pour chaque projet."]): c.drawString(14*mm,(17-k*5)*mm,t)
 c.save();w=PdfWriter();w.append(PdfReader(io.BytesIO(b.getvalue())))
 for (i,n,r),q in zip(f,pages): w.append(r,outline_item=n)
-w.append(car,outline_item='Régler les machines')
+w.append(car,outline_item='Machines et bois sec')
 s=io.BytesIO();c=canvas.Canvas(s,pagesize=A4)
 for i in range(1,p):
     if i>2: c.setFont('gras',9.5);c.setFillColor('#a8480a');c.drawCentredString(W/2,7.6*mm,str(i))
