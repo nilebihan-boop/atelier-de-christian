@@ -12,5 +12,5 @@ if(process.argv[2]==='guide'||part===0&&!process.argv[4]){const k=await pg.evalu
 for(const[id,i]of ids){await pg.evaluate(id=>{location.hash=id},id);await pg.waitForFunction(id=>document.querySelector(`[data-p=${id}]`).getAttribute('aria-pressed')==='true',id);
  // essence conseillée
  const k=await pg.evaluate(async()=>{window.__pdf=[];document.querySelector('#pdf').click();for(let i=0;i<200&&!window.__pdf.length;i++)await new Promise(r=>setTimeout(r,50));return window.__pdf[0]});
- if(!k){console.log('RATE',id,await pg.textContent('#info'));continue}fs.writeFileSync(`pdf/${String(i).padStart(2,'0')}-${id}.pdf`,Buffer.from(k[1],'base64'))}
+ if(!k){console.log('RATE',id,await pg.textContent('#info'));continue}fs.writeFileSync(`pdf/${String(i).padStart(3,'0')}-${id}.pdf`,Buffer.from(k[1],'base64'))}
 await b.close()})()
