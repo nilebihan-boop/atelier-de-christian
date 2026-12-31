@@ -1,7 +1,7 @@
 const fs=require('fs');const h=fs.readFileSync('../index.html','utf8');const js=h.slice(h.lastIndexOf('<script>')+8,h.lastIndexOf('</script>'));fs.writeFileSync('_all.js',js);
 const T=require('./node_modules/three/build/three.min.js');const mode=process.argv[2]||'def',only=process.argv[3];
 const cut=(a,b)=>{const i=js.indexOf(a);if(i<0)throw a;return js.slice(i,js.indexOf(b,i))};
-const src=js.slice(js.indexOf('{')+1,js.indexOf('const KEY='))+'let S={v:{},bois:"Noyer",pl:{L:2000,l:200,p:0}};'+cut('let AJ=null','const vit=')+cut('const CHA={','const chaines')+cut('const chaines','const nf');
+const src=js.slice(js.indexOf('{')+1,js.indexOf('const KEY='))+'let S={m:{per:40},v:{},bois:"Noyer",pl:{L:2000,l:200,p:0}};'+cut('let AJ=null','const vit=')+cut('const CHA={','const chaines')+cut('const chaines','const nf');
 const asm=fs.readFileSync('asm.js','utf8');const body=asm.slice(asm.indexOf('const inP='),asm.indexOf('const vs=')).replace("inP(x.poly,q.x,q.y)","(inP(x.poly,q.x,q.y)||m<0&&pres(x.poly,q.x,q.y,-m))");
 const run=asm.slice(asm.indexOf('const R=Math.PI'),asm.indexOf('`)(T,mode'));
 new Function('T','mode','only',src+`

@@ -1,0 +1,12 @@
+// Le reste de l'atelier : raboteuse, scie sur table, scie à onglet, perceuse à colonne. Limites dans S.m.
+const colonne=(p,v)=>[...new Set(etapes(p,v).filter(e=>e.g==='percer').flatMap(e=>ds(e.t)))].filter(d=>d>S.m.per);
+const planches=xs=>xs.filter(x=>x.brut&&x.brut.pl&&!x.brut.s);
+const rabote=x=>{const{l,e,L}=x.brut,n=Math.ceil(S.m.rab/2),q=[`${n} passe${n>1?'s':''} de ${String(+(S.m.rab/n).toFixed(1)).replace('.',',')} mm environ`];if(l>S.m.rl)q.push(`plus de ${S.m.rl} de large : raboter les lames avant de les coller, puis finir le panneau à la ponceuse`);if(e>S.m.rh)q.push(`plus de ${S.m.rh} d'épaisseur : finir au rabot et à la ponceuse`);if(L<400)q.push('pièce courte : raboter la planche entière, puis couper');if(x.ep<8)q.push('bois mince : le poser sur un support plat');return q.join(', ')};
+const delige=x=>{const e=x.ep||x.brut.e;return e+5>S.m.tab?`plus haut que la scie sur table (${S.m.tab} mm) : prendre la scie à ruban`:`sortir la lame de ${Math.ceil(e+5)} mm, bois contre le guide et poussoir`};
+const tronc=x=>{const b=x.brut,l=b.c||b.l,e=b.c||b.e;return l<=S.m.ol&&e<=S.m.oh?'scie à onglet, contre une butée':l<=S.m.ol&&e<=2*S.m.oh?`${e} de haut pour ${S.m.oh} à la scie à onglet : couper en deux fois, en retournant le bois contre une butée`:e<=60?'trop large pour la scie à onglet : scie circulaire le long d\'une règle serrée':'scie à ruban si la longueur le permet, sinon scie à main'};
+const parc=(p,v,xs)=>{const o=[],pl=xs.length>1,L=(t,a,f)=>{for(const[n,k]of grp(a,f))o.push([t,(pl?n+' : ':'')+k+'.'])},P1=planches(xs);
+  L('Raboteuse',P1,rabote);L('Scie sur table',P1,delige);L('À longueur',xs.filter(x=>x.brut&&(x.brut.c||x.brut.pl&&!x.brut.s)),tronc);
+  const g=colonne(p,v);if(g.length)o.push(['Grands trous',`${g.map(d=>'Ø '+String(d).replace('.',',')).join(', ')} : la perceuse Bosch est prévue jusqu'à Ø ${S.m.per} dans le bois. Au-delà, prendre la défonceuse avec un gabarit, ou la scie sauteuse.`]);return o};
+// Essence peu documentée : ce que la page sait et ne sait pas
+const ALIM=['bol','plat','coquetier','moulin','decouper','mortier','miel','service','rouleau'];
+const motTroene=(p,xs)=>{if(S.bois!=='Troène')return'';const m=Math.max(0,...xs.map(x=>x.brut?.pl?Math.max(x.brut.l,x.brut.e):x.brut?.d||x.brut?.c||0));return(ALIM.includes(p.id)?' Troène : ses baies et ses feuilles sont toxiques et rien n\'est établi pour le bois. Par prudence, choisir une autre essence pour la nourriture.':'')+(m>90?` Troène : il donne surtout de petits diamètres, un morceau de ${mm(m)} mm sera difficile à trouver.`:'')};
