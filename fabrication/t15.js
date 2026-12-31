@@ -1,0 +1,5 @@
+// Vues 3D et contrôle des projets nommés : node t15.js dossier id,id,…
+const {chromium}=require('playwright');(async()=>{const[,,S,l]=process.argv,b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/three.min.js',r=>r.fulfill({path:'node_modules/three/build/three.min.js',contentType:'text/javascript'}));const u='file://'+require('path').resolve('../index.html');await p.goto(u);await p.waitForTimeout(500);await p.click('#t-plan');
+for(const i of l.split(',')){await p.evaluate(i=>document.querySelector(`[data-p=${i}]`).click(),i);await p.waitForTimeout(900);await(await p.$('#stage')).screenshot({path:`${S}/n_${i}.png`});await(await p.$('.sheet')).screenshot({path:`${S}/pl_${i}.png`});
+console.log('#',i,'|',await p.textContent('#dims'),'|',await p.textContent('#etat'));console.log((await p.$$eval('#regl > div',a=>a.map(d=>'   '+d.innerText.replace(/\n/g,' : ')))).join('\n'))}await b.close()})()
