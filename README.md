@@ -7,7 +7,7 @@
 | Fichier | Contenu |
 | --- | --- |
 | `index.html` | Le logiciel : une seule page, à ouvrir dans un navigateur |
-| `cahier-atelier-48-projets.pdf` | Le cahier complet, 271 pages A4, avec le carnet de réglage |
+| `cahier-atelier-48-projets.pdf` | Le cahier complet, 340 pages A4, avec le carnet de réglage |
 | `carnet-reglage-machines.pdf` | Régler les machines, sécher et débiter le bois, 13 pages A4 |
 | `fiches/` | Les 48 fiches PDF séparées, pour imprimer seulement les utiles |
 | `fabrication/` | Les fichiers qui servent à construire et à contrôler la page |
@@ -42,7 +42,8 @@ bash faire.sh
 - `v6e.py` et `guide.js` : carnet de réglage, calculettes et rappels dans les étapes, d'après les notices Record Power.
 - `v6f.py` et `bois.js` : humidité visée, retrait par essence et fiches de séchage (chiffres du CIRAD, de la FNB et de The Wood Database).
 - `v6g.py` et `brut.js` : onglets de la page, et taille du bois brut selon qu'il est sec, séché à l'air ou frais de sciage.
+- `v6h.py` et `ordre.js` : ordre de construction, PDF pas à pas détaillé, liste des cotes modifiées, lames et rabotage réglables.
 - `ray.js` : liste la courbe la plus serrée de chaque pièce.
 - `g6.js` : contrôle des cotes et des assemblages.
-- `t5.js` à `t9.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 48 fiches dans `fabrication/pdf/`.
+- `t5.js` à `t11.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 48 fiches dans `fabrication/pdf/`.
 - `cahier.py` : assemble ces fiches dans le cahier (Python, avec `pypdf`, `reportlab` et `pillow`).

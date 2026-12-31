@@ -1,0 +1,26 @@
+// Ordre de construction : corrige la suite des étapes. k garde le numéro d'origine, qui relie chaque étape à ses détails (DET).
+const T_=(g,t)=>({g,t,k:-1}),r_=(x,a,b)=>{if(!x.t.includes(a))console.error('ordre : texte introuvable',a);return{...x,t:x.t.replace(a,b)}},plus_=(x,t)=>({...x,t:x.t+' '+t});
+const ORD={
+bougeoir:a=>[T_('rond','Mettre au rond entre pointes, puis former un tenon de prise côté pied.'),r_(a[0],'Percer d\'abord le haut :','Serrer ce tenon en mandrin et dresser le bout, puis percer le haut :'),r_(a[1],'Reprendre entre pointes, avec la contre-pointe centrée dans le perçage.','Garder la prise en mandrin et ramener la contre-pointe, centrée dans le perçage.'),r_(a[2],'Mettre au rond, puis ébaucher','Ébaucher'),a[3],T_('poncer','Poncer du grain 120 au 320, pièce encore sur le tour.'),{...a[4],g:'troncon',t:'Tronçonner sous le pied, en le creusant de 1 à 2 mm pour qu\'il pose bien à plat.'},r_(a[5],'Poncer, huiler','Huiler')],
+bol:a=>{const f=a[3].t.match(/à ([\d,.]+) mm de fond/)[1],q=a[3].t.match(/profondeur ([\d,.]+)/)[1];return[plus_(a[0],'Bois encore humide : ébaucher d\'abord le bol avec une paroi de 10 % du diamètre, le laisser sécher, puis reprendre.'),a[1],a[2],{...a[3],t:`Retourner la pièce en mandrin et percer un avant-trou au centre, profondeur ${q} : il sert de butée et laisse ${f} mm de fond.`},{...a[4],t:'Creuser en partant du bord. '+a[4].t.replace(/creuser le centre\.$/,'descendre au centre jusqu\'à l\'avant-trou.')},a[5]]},
+tabouret:a=>[...a.slice(0,3),T_('poncer','Poncer les pieds sur le tour, sans toucher aux tenons : ils prendraient du jeu.'),...a.slice(3),T_('finition','Poncer l\'assise et casser ses arêtes, puis passer deux couches d\'huile ou de vernis.')],
+plat:a=>[...a.slice(0,4),plus_(a[4],a[5].t),a[6]],
+sapin:a=>[...a.slice(0,4),T_('poncer','Poncer sur le tour, sans casser les arêtes des étages.'),r_(a[4],'creuser légèrement le dessous.','creuser légèrement le dessous, puis tronçonner.'),r_(a[5],'Poncer sans casser les arêtes des étages. ','')],
+quilles:a=>[...a.slice(0,6),r_(a[6],'Peindre','Poncer, puis peindre')],
+bilboquet:a=>[...a.slice(0,5),T_('finition','Poncer et huiler la boule et le manche, puis laisser sécher avant de poser la ficelle.'),a[5]],
+gueridon:(a,v,p)=>{const x=pieces(p,v).find(q=>q.n==='Platine');return[a[0],a[1],T_('mandrin',`Fixer la platine par son centre sur la vis à bois. La tourner au Ø ${mm(x.dm)}, épaisseur ${mm(x.H)} mm, puis agrandir ce trou au Ø ${v.n}.`),a[2],a[3],plus_(a[4],'Poncer la colonne avant de la retirer du tour.'),...a.slice(5)]},
+echecs:a=>[...a.slice(0,5),plus_(a[6],'Pour les tours, tracer les quatre créneaux au diviseur avant de tronçonner.'),r_(a[5],'Tour : ouvrir quatre','Tour : ouvrir les quatre'),...a.slice(7)],
+puissance:a=>[a[0],a[1],a[2],a[5],a[6],a[3],a[4],a[7],a[8]],
+serrejoint:a=>[...a.slice(0,3),{...a[3],t:'Dans la mâchoire mobile, percer d\'abord un trou de 4 mm au bout du futur trait de souplesse : il évite la fente. Scier l\'entaille de 10 mm pour la came, puis ce trait, depuis le haut, à 8 mm du bord intérieur.'},...a.slice(4)],
+yoyo:a=>[a[0],a[1],plus_(a[2],'Poncer, puis tronçonner.'),{...a[3],t:'Relever le profil sur un gabarit en carton, puis percer et tourner la seconde moitié à l\'identique.'},...a.slice(4)],
+miel:a=>[...a.slice(0,5),r_(a[5],'carte rigide.','carte rigide, puis couper les deux bouts à la scie, tour arrêté.'),a[6]],
+marchepied:a=>[a[0],{...a[1],t:'Percer d\'abord un trou de 8 mm dans l\'angle rentrant de chaque flanc : il évite l\'amorce de fente. Découper ensuite les deux flancs superposés.'},...a.slice(2)],
+service:a=>[...a.slice(0,4),r_(a[4],'Assembler les angles à queues droites, ou à plat joint renforcé de tourillons.','Préparer les angles sans les coller : queues droites, ou plat joint renforcé de tourillons.'),...a.slice(5)]};
+// Cotes changées par rapport au projet d'origine : [nom, origine, choix]
+const nomsP=p=>({H:p.nH||(p.lg||/rouleau|maillet/.test(p.id)?'Longueur':'Hauteur'),D:p.nD||(p.id==='tabouret'?'Ø de l\'assise':'Diamètre'),E:p.E&&p.E[3]});
+const ecarts=(p,v)=>{const q=S.v[p.id]||{},o=[],n=nomsP(p);for(const k of['H','D','E'])if(p[k]&&q[k]!==undefined&&q[k]!==p[k][0])o.push([n[k],p[k][0],v[k]]);for(const k in p.A||{})if(q[k]!==undefined&&q[k]!==p.A[k][0])o.push([p.A[k][3],p.A[k][0],q[k]]);
+  if(q.cx&&Object.keys(q.cx).length){const s={...q};delete s.cx;const xs=pieces(p,v),x0=pieces(p,compl(p,{H:v.H,D:v.D,E:v.E,...s}));for(const i in q.cx)for(const m in q.cx[i]){const c=xs[i]&&cotes(xs[i]).find(c=>c.n===m),d=x0[i]&&cotes(x0[i]).find(c=>c.n===m),w=xs.length>1?`${xs[i]?.n}, ${m.toLowerCase()}`:m;if(!c||!d)continue;if(mm(c.r*2)!==mm(d.r*2))o.push([w+' Ø',mm(d.r*2),mm(c.r*2)]);if(mm(c.z)!==mm(d.z))o.push([w+', depuis le bas',mm(d.z),mm(c.z)])}}return o};
+const ditEcarts=e=>e.map(([n,a,b])=>`${n} ${nf(+b)} au lieu de ${nf(+a)}`).join(' ; ')+'.';
+// Fournitures qui dépendent des cotes : [texte d'origine, texte calculé]
+const FV={tabouret:v=>['Ø 25',`Ø ${v.t}`],pateres:v=>['Ø 15',`Ø ${v.t}`],lampe:v=>['Ø 10',`Ø ${v.p}`],moulin:v=>['Ø 38, 27 et 7',`Ø ${v.a}, ${v.c} et ${v.t}`],soliflore:v=>['100 mm',`${v.t-5} mm`],manche:v=>['22 mm',`${v.r} mm de diamètre intérieur`],horloge:v=>['9 mm',`${v.m} mm`]};
+const fourn=(p,v)=>FV[p.id]?F[p.id].replace(...FV[p.id](v)):F[p.id];
