@@ -1,16 +1,16 @@
 # L'atelier de Christian
 
-108 projets de tournage et de menuiserie, avec plans cotés, débit à la scie à ruban, bois à acheter et pas à pas.
+120 projets de tournage et de menuiserie, avec plans cotés, débit à la scie à ruban, bois à acheter et pas à pas.
 
 ## Ce qu'il y a ici
 
 | Fichier | Contenu |
 | --- | --- |
 | `index.html` | Le logiciel : une seule page, à ouvrir dans un navigateur |
-| `cahier-atelier-108-projets.pdf` | Le cahier complet, 800 pages A4, avec le carnet de réglage |
+| `cahier-atelier-120-projets.pdf` | Le cahier complet, 894 pages A4, avec le carnet de réglage |
 | `carnet-reglage-machines.pdf` | Régler les machines, sécher et débiter le bois, 18 pages A4 |
 | `guide-aide.pdf` | Le mode d'emploi de la page, 8 pages A4 |
-| `fiches/` | Les 108 fiches PDF séparées, pour imprimer seulement les utiles |
+| `fiches/` | Les 120 fiches PDF séparées, pour imprimer seulement les utiles |
 | `fabrication/` | Les fichiers qui servent à construire et à contrôler la page |
 
 ## Utiliser la page
@@ -53,7 +53,8 @@ bash faire.sh
 - `v6o.py` et `plus7.js` : douze jeux de société avec leur règle, et le tracé des cases sur les plans.
 - `v6p.py` et `plus8.js` : douze autres jeux (108 projets).
 - `v6q.py` : contreplaqué, acheté à l'épaisseur et jamais raboté.
+- `v6r.py` et `plus9.js` : douze projets pour le jardin, l'atelier, la cuisine et la maison (120 projets).
 - `ray.js` : liste la courbe la plus serrée de chaque pièce.
 - `g6.js` : contrôle des cotes et des assemblages.
-- `t5.js` à `t17.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 108 fiches dans `fabrication/pdf/`.
+- `t5.js` à `t17.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 120 fiches dans `fabrication/pdf/`.
 - `cahier.py` : assemble ces fiches dans le cahier (Python, avec `pypdf`, `reportlab` et `pillow`).
