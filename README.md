@@ -7,9 +7,9 @@
 | Fichier | Contenu |
 | --- | --- |
 | `index.html` | Le logiciel : une seule page, à ouvrir dans un navigateur |
-| `cahier-atelier-48-projets.pdf` | Le cahier complet, 360 pages A4, avec le carnet de réglage |
-| `carnet-reglage-machines.pdf` | Régler les machines, sécher et débiter le bois, 16 pages A4 |
-| `guide-aide.pdf` | Le mode d'emploi de la page, 7 pages A4 |
+| `cahier-atelier-48-projets.pdf` | Le cahier complet, 363 pages A4, avec le carnet de réglage |
+| `carnet-reglage-machines.pdf` | Régler les machines, sécher et débiter le bois, 18 pages A4 |
+| `guide-aide.pdf` | Le mode d'emploi de la page, 8 pages A4 |
 | `fiches/` | Les 48 fiches PDF séparées, pour imprimer seulement les utiles |
 | `fabrication/` | Les fichiers qui servent à construire et à contrôler la page |
 
@@ -46,7 +46,8 @@ bash faire.sh
 - `v6h.py` et `ordre.js` : ordre de construction, PDF pas à pas détaillé, liste des cotes modifiées, lames et rabotage réglables.
 - `v6i.py`, `parc.js` et `fiches2.js` : raboteuse, scies, perceuse et ponceuse de l'atelier, essence troène.
 - `v6j.py`, `bornes.js` et `aide.js` : mini et maxi de chaque cote d'après les machines, et aide interactive.
+- `v6k.py` et `mors.js` : mandrin Victory, inserts VersaLock, mors de 100 mm et plateau Mega.
 - `ray.js` : liste la courbe la plus serrée de chaque pièce.
 - `g6.js` : contrôle des cotes et des assemblages.
-- `t5.js` à `t13.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 48 fiches dans `fabrication/pdf/`.
+- `t5.js` à `t14.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 48 fiches dans `fabrication/pdf/`.
 - `cahier.py` : assemble ces fiches dans le cahier (Python, avec `pypdf`, `reportlab` et `pillow`).

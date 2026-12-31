@@ -1,0 +1,38 @@
+# Mandrin Victory, inserts VersaLock, mors profonds de 100 mm et plateau Mega
+import re
+h=open('../index.html',encoding='utf8').read()
+def R(a,b,n=1):
+    global h
+    assert h.count(a)==n,(a[:100],h.count(a));h=h.replace(a,b)
+i=h.index("const prise=(x,ep)=>");j=h.index("const vf=d=>",i);h=h[:i]+open('mors.js',encoding='utf8').read()+h[j:]
+i=h.index("const mors=(D,f)=>D>61");j=h.index("\n",i)+1;h=h[:i]+h[j:]
+R("if(P0)o.push(['Reprise',mors(v.dia('Pied'),v.b)]);","if(P0)o.push(['Reprise',mors(v.dia('Pied'),v.b)],['Finir le dessous',reprise(v)]);")
+i=h.index("if(/pied de ø/.test(t)&&(p.id==='bol'||p.id==='plat'))");h=h[:i]+"if(e.g==='finition'&&(p.id==='bol'||p.id==='plat'))o.push('Pour effacer les traces des mors sous le pied : '+reprise(v));"+h[i:]
+# stylo : perçage au tour, dans les mors à carrelet
+R("`@percer Percer au Ø ${v.p}, lentement, en dégageant souvent : la chaleur fend les bois denses.`","`@percertour Serrer chaque carrelet dans les mors à stylo du mandrin et percer au Ø ${v.p} depuis la contre-poupée, lentement, en dégageant souvent : la chaleur fend les bois denses.`")
+h=h.replace("un mandrin à stylo","un axe à stylo").replace("le mandrin à stylo","l'axe à stylo").replace("mandrin à stylo et bagues","axe à stylo et bagues")
+h=h.replace("corps sur l'axe à stylo","corps sur l\\'axe à stylo")
+R("['mandrin à quatre mors ou plateau à vis',","['mandrin Victory et ses mors, ou plateau à vis',")
+R("`Le pied a 4 mm de hauteur : vérifier que les mors de son mandrin tiennent sur cette longueur, sinon laisser un tenon plus long et le retirer à la fin.`","`Contrôler le dessous à la règle : bien plat, il s'appuie sur toute la face des mors.`")
+R("'Tourner deux bouchons coniques dans une chute : ils centrent la pièce par ses perçages.'","'Tourner deux bouchons coniques dans une chute : ils centrent la pièce par ses perçages.',...(v.a>=34&&v.a<=50?[`Autre prise : le perçage de Ø ${v.a} se tient par l'intérieur avec l'insert long de 35.`]:[])")
+# tableau des machines
+R("['Tour','Diamètre du bloc','16, dans les mors de 35',m.swing]","['Tour','Diamètre du bloc','–',m.swing]")
+R("  ['Scie à ruban','Hauteur de coupe'","  ['Mandrin Victory','Tenon rond, sauf 31 à 41 et 62 à 75','1',95],['','Carrelet serré sans tenon, sauf 27 à 29 et 52 à 53','1',74],['','Prise creuse, sauf 73 à 93',25,114],['Plateau Mega','Bol tenu par l\\'extérieur',55,272],['','Bol tenu par l\\'intérieur',53,316],\n  ['Scie à ruban','Hauteur de coupe'")
+# fiches
+i=h.index('<table class="lames"><thead><tr><th>Mors</th>');j=h.index("</table>'",i)
+L=[('Dôme','1 à 18','1 à 12','–'),('Long 35','7 à 27','6 à 19','33 à 53'),('Court 28','10 à 30','7 à 21','25 à 45'),('Stylo','11 à 20','10 à 26','–'),('50 mm','42 à 61','30 à 51','52 à 72'),('100 mm','76 à 95','54 à 74','94 à 114'),('Mega','55 à 272','51 à 250','53 à 316')]
+h=h[:i]+'<table class="lames"><thead><tr><th>Mors</th><th>Rond</th><th>Carré</th><th>Creux</th></tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{x}</td>' for x in l)+'</tr>' for l in L)+'</tbody>'+h[j:]
+R("'notice des mors, pages 5 à 8'","'Record Power, capacités des mors'")
+R("'Ces tailles valent pour les mandrins Record Power SC3 et SC4. Vérifier le nom gravé sur celui de l\\'atelier.'],","""'Deux trous dans la gamme : aucun mors ne serre un tenon de 31 à 41 mm, ni de 62 à 75 mm. Choisir une taille juste en dessous ou juste au-dessus.'],
+['Choisir les mors du Victory','Record Power et conseils d\\'atelier','',['Mors de 50 mm : le choix de tous les jours. Ils restent en place et portent les inserts VersaLock.','Insert long de 35 : boutons, poignées, embouts. Il donne de la place derrière la pièce.','Insert court de 28 : petites boîtes et petits tenons, au plus près du mandrin.','Insert dôme : pièces minuscules ou fragiles. Le tenon doit porter sur toute la longueur des mors.','Mors à carrelet : percer un stylo, tenir une baguette.','Mors profonds de 100 mm : grands bols, vases et bois vert, avec un gros tenon serré dans les dents.','Plateau Mega : finir le dessous d\\'un bol retourné.'],'Les mors de 100, les mors à stylo et le plateau Mega remplacent les mors de 50 sur le mandrin. Les inserts, eux, se posent dessus.'],
+['Changer un insert VersaLock','description Record Power','',['Débrancher le tour. Le mandrin peut rester en place.','Nettoyer les glissières : un copeau suffit à décentrer la pièce.','Desserrer les vis Torx sans les retirer : elles sont prisonnières.','Glisser chaque insert dans la fente du mors de 50 qui porte le même numéro, s\\'il y en a un.','Fermer doucement les mors pour centrer les quatre parties, puis bloquer les vis.','Tourner à la main, puis démarrer à la vitesse la plus basse.'],'La notice livrée avec le mandrin commande : la suivre si elle donne un ordre différent.'],
+['Finir un bol sur le plateau Mega','notice des mors, page 15, et conseils d\\'atelier','',['Débrancher, retirer les mors de 50 et visser les quatre parties du plateau, chacune sur la glissière de même numéro.','Placer les butées souples à égale distance du centre.','Retourner le bol. Par l\\'extérieur : bord de Ø 55 à 272. Par l\\'intérieur : Ø 53 à 316.','Serrer juste assez pour tenir, sans déformer le bord.','Amener la contre-pointe au centre du pied, avec une cale de bois.','Tourner à la main sur un tour complet, puis démarrer au cran 1, à 500 tr/min au plus.','Faire des passes très légères sur le pied, et retirer la contre-pointe pour la dernière.'],'Se tenir hors de l\\'axe de la pièce. Une pièce fissurée ou au bord irrégulier ne se monte pas sur ce plateau. La vitesse est un repère d\\'atelier : suivre la notice si elle donne moins.'],
+['Percer un stylo sur le tour','notice des mors, page 11, et conseils d\\'atelier','',['Monter les mors à carrelet : ils prennent un carré de 10 à 26 mm.','Couper le carrelet 2 mm plus long que le tube et le serrer sur ses quatre faces.','Pointer le centre, puis monter la mèche dans la contre-poupée.','Percer vers 800 tr/min jusqu\\'à Ø 10, en sortant la mèche tous les 10 mm.','Ralentir avant de déboucher : c\\'est là que le bois éclate.'],'Garder un peu de vide derrière le carrelet : la mèche ne doit pas toucher le mandrin.'],""")
+# calculette
+i=h.index('<div><h3>Lame de scie à ruban</h3>');j=h.index('</div></div>',i)+6
+h=h[:j]+'<div><h3>Quel mors prendre</h3><label for="k-f">Prise<select class="num" id="k-f"><option value="0">tenon rond</option><option value="1">carrelet</option><option value="2">prise creuse</option></select></label><label for="k-p">Dimension (mm)<input class="num" id="k-p" type="number" inputmode="numeric" min="1" max="400" value="45"></label><p class="gros2" id="k-m" role="status"></p></div>'+h[j:]
+R("$('k-d').oninput=calcT;","$('k-d').oninput=calcT;$('k-p').oninput=$('k-f').onchange=calcM;calcM();")
+R(".calc .num::placeholder","select.num{width:150px;font:inherit;font-weight:700}.calc .num::placeholder")
+R("['#gm','Les fiches machines',","['#k-p','Quel mors prendre','Choisir la prise et taper sa taille : la page donne les mors du Victory.'],['#gm','Les fiches machines',")
+R(" {t:'Corriger la limite d\\'une machine'"," {t:'Choisir les mors du mandrin',m:'victory versalock insert dôme stylo mega tenon prise serrer',l:['Ouvrir « Machines », puis « Quel mors prendre ».','Dire si c\\'est un tenon rond, un carrelet ou une prise creuse.','Taper sa taille en millimètres.'],a:'Pour un projet, la prise est déjà donnée dans les réglages, en haut du même onglet.'},\n {t:'Corriger la limite d\\'une machine'")
+open('../index.html','w',encoding='utf8').write(h);print('mandrin',len(h),re.findall(r".{40}mors de 35.{20}|.{30}à broches.{10}|.{20}SC[34].{10}",h))
