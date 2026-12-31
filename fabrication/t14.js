@@ -1,4 +1,4 @@
-// Mandrin Victory : prises données pour les 84 projets, pieds de bol et calculette, comparés aux capacités Record Power. node t14.js dossier
+// Mandrin Victory : prises données pour les 96 projets, pieds de bol et calculette, comparés aux capacités Record Power. node t14.js dossier
 const {chromium}=require('playwright');(async()=>{const S=process.argv[2],b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));
 await p.goto('file://'+require('path').resolve('../index.html'));await p.click('#t-machines');
 console.log((await p.evaluate(()=>{const out=new Set(),lit=()=>[...document.querySelectorAll('#regl dt')].filter(d=>/Prise|Reprise|Finir le/.test(d.textContent)).flatMap(d=>{const r=[];let n=d.nextElementSibling;while(n&&n.tagName==='DD'){r.push(n.textContent);n=n.nextElementSibling}return r});

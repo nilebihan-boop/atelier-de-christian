@@ -16,6 +16,7 @@ python3 v6k.py
 python3 v6l.py
 python3 v6m.py
 python3 v6n.py
+python3 v6o.py
 node g6.js geo
 node --check _all.js
 echo "Terminé : index.html reconstruit"
