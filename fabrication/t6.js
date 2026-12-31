@@ -7,6 +7,7 @@ await pg.route('**/jspdf.umd.min.js',r=>r.fulfill({path:'node_modules/jspdf/dist
 await pg.addInitScript(mock,{});await pg.goto('file://'+require('path').resolve('../index.html'));
 const ids=(await pg.$$eval('#pick button',a=>a.map(x=>x.dataset.p))).map((x,i)=>[x,i]).filter(([x,i])=>process.argv[4]?process.argv[4].split(',').includes(x):i%N==part);
 fs.mkdirSync('pdf',{recursive:true});await pg.evaluate(()=>{const o=window.setTimeout;window.setTimeout=(f,t,...a)=>t===30||t===200?0:o(f,t,...a)});
+if(part===0&&!process.argv[4]){const k=await pg.evaluate(async()=>{window.__pdf=[];document.querySelector("#pdfm").click();for(let i=0;i<200&&!window.__pdf.length;i++)await new Promise(r=>setTimeout(r,50));return window.__pdf[0]});if(k)fs.writeFileSync("../carnet-reglage-machines.pdf",Buffer.from(k[1],"base64"));else console.log("RATE carnet",await pg.textContent("#infom"))}
 for(const[id,i]of ids){await pg.evaluate(id=>{location.hash=id},id);await pg.waitForFunction(id=>document.querySelector(`[data-p=${id}]`).getAttribute('aria-pressed')==='true',id);
  // essence conseillée
  const k=await pg.evaluate(async()=>{window.__pdf=[];document.querySelector('#pdf').click();for(let i=0;i<200&&!window.__pdf.length;i++)await new Promise(r=>setTimeout(r,50));return window.__pdf[0]});

@@ -23,7 +23,7 @@ c.setFillColor('#f0a050');c.setFont('gras',11);c.drawString(14*mm,H-17*mm,'TOURN
 c.setFillColor('#ffffff');c.setFont('titre',50)
 for k,t in enumerate(["L'atelier","de Christian"]): c.drawString(14*mm,H-(151+k*19)*mm,t)
 c.setFillColor('#f0a050');c.rect(14*mm,H-179*mm,24*mm,1.4*mm,stroke=0,fill=1)
-c.setFillColor('#e3efeb');c.setFont('corps',15);c.drawString(14*mm,H-190*mm,'48 projets : plans cotés, débit, bois à acheter et pas à pas')
+c.setFillColor('#e3efeb');c.setFont('corps',15);c.drawString(14*mm,H-190*mm,'48 projets : plans cotés, débit, réglages des machines et pas à pas')
 c.showPage()
 c.setFillColor('#12302f');c.setFont('titre',34);c.drawString(14*mm,H-28*mm,'Sommaire');c.setFillColor('#f0a050');c.rect(14*mm,H-33*mm,16*mm,1.3*mm,stroke=0,fill=1)
 p=3;pages=[];col=0;y=H-46*mm;last=None;nb={t:sum(th[i]==t for i,_,_ in f) for t in ordre}
@@ -36,10 +36,13 @@ for i,n,r in f:
     c.setFillColor('#12302f');c.setFont('corps',12);c.drawString(x,y,n);c.setFont('gras',12);c.drawRightString(x+88*mm,y,str(p));c.setStrokeColor('#cddad6');c.setLineWidth(.6);c.line(x,y-2.2*mm,x+88*mm,y-2.2*mm);c.linkAbsolute('',f'p{i}',(x,y-2*mm,x+88*mm,y+5*mm)) if 0 else None
     y-=7.2*mm;pages.append(p);p+=len(r.pages)
     assert y>20*mm
+car=PdfReader('../carnet-reglage-machines.pdf');y-=5*mm;c.setFillColor('#a8480a');c.setFont('titre',18);c.drawString(x,y,'Machines');y-=9*mm;c.setFillColor('#12302f');c.setFont('corps',12);c.drawString(x,y,'Régler les machines');c.setFont('gras',12);c.drawRightString(x+88*mm,y,str(p));c.line(x,y-2.2*mm,x+88*mm,y-2.2*mm);p+=len(car.pages)
+assert y>25*mm
 c.setFillColor('#54706d');c.setFont('corps',9.5)
 for k,t in enumerate(["Cotes calculées, jamais essayées en atelier : relire le plan et faire un montage à blanc avant de coller.","Bois compté pour des planches de 2000 × 200 mm, dans l'essence conseillée pour chaque projet."]): c.drawString(14*mm,(17-k*5)*mm,t)
 c.save();w=PdfWriter();w.append(PdfReader(io.BytesIO(b.getvalue())))
 for (i,n,r),q in zip(f,pages): w.append(r,outline_item=n)
+w.append(car,outline_item='Régler les machines')
 s=io.BytesIO();c=canvas.Canvas(s,pagesize=A4)
 for i in range(1,p):
     if i>2: c.setFont('gras',9.5);c.setFillColor('#a8480a');c.drawCentredString(W/2,7.6*mm,str(i))
