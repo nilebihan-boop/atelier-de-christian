@@ -1,16 +1,16 @@
 # L'atelier de Christian
 
-60 projets de tournage et de menuiserie, avec plans cotés, débit à la scie à ruban, bois à acheter et pas à pas.
+72 projets de tournage et de menuiserie, avec plans cotés, débit à la scie à ruban, bois à acheter et pas à pas.
 
 ## Ce qu'il y a ici
 
 | Fichier | Contenu |
 | --- | --- |
 | `index.html` | Le logiciel : une seule page, à ouvrir dans un navigateur |
-| `cahier-atelier-60-projets.pdf` | Le cahier complet, 444 pages A4, avec le carnet de réglage |
+| `cahier-atelier-72-projets.pdf` | Le cahier complet, 528 pages A4, avec le carnet de réglage |
 | `carnet-reglage-machines.pdf` | Régler les machines, sécher et débiter le bois, 18 pages A4 |
 | `guide-aide.pdf` | Le mode d'emploi de la page, 8 pages A4 |
-| `fiches/` | Les 60 fiches PDF séparées, pour imprimer seulement les utiles |
+| `fiches/` | Les 72 fiches PDF séparées, pour imprimer seulement les utiles |
 | `fabrication/` | Les fichiers qui servent à construire et à contrôler la page |
 
 ## Utiliser la page
@@ -48,7 +48,8 @@ bash faire.sh
 - `v6j.py`, `bornes.js` et `aide.js` : mini et maxi de chaque cote d'après les machines, et aide interactive.
 - `v6k.py` et `mors.js` : mandrin Victory, inserts VersaLock, mors de 100 mm et plateau Mega.
 - `v6l.py` et `plus4.js` : douze projets de plus, choisis pour les machines et les mors de l'atelier.
+- `v6m.py` et `plus5.js` : douze autres projets, dont le portemanteau, le tréteau et le trusquin.
 - `ray.js` : liste la courbe la plus serrée de chaque pièce.
 - `g6.js` : contrôle des cotes et des assemblages.
-- `t5.js` à `t15.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 60 fiches dans `fabrication/pdf/`.
+- `t5.js` à `t16.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 72 fiches dans `fabrication/pdf/`.
 - `cahier.py` : assemble ces fiches dans le cahier (Python, avec `pypdf`, `reportlab` et `pillow`).

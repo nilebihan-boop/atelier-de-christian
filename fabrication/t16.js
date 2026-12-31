@@ -1,0 +1,6 @@
+// Débordement en largeur sur téléphone (390 px), tous les projets et onglets : node t16.js part total
+const {chromium}=require('playwright');(async()=>{const[,,a,n]=process.argv,b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/three.min.js',r=>r.fulfill({path:'node_modules/three/build/three.min.js',contentType:'text/javascript'}));await p.goto('file://'+require('path').resolve('../index.html'));await p.waitForTimeout(400);
+const ids=(await p.$$eval('[data-p]',l=>[...new Set(l.map(x=>x.dataset.p))])).filter((_,i)=>i%n==a);let c=0;
+for(const i of ids){await p.evaluate(i=>document.querySelector(`[data-p=${i}]`).click(),i);for(const t of['plan','bois','etapes','machines']){const r=await p.evaluate(t=>{document.querySelector('#t-'+t).click();const w=document.documentElement.scrollWidth;if(w<=390)return 0;return[w,[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>391&&e.offsetParent).slice(0,4).map(e=>e.tagName+'#'+e.id+'.'+e.className+' '+Math.round(e.getBoundingClientRect().right)+' '+(e.textContent||'').slice(0,40))]},t);c++;if(r)console.log('LARGE',i,t,JSON.stringify(r))}}
+console.log('contrôlés',c);await b.close()})()
