@@ -2,6 +2,8 @@
 
 120 projets de tournage et de menuiserie, avec plans cotés, débit à la scie à ruban, bois à acheter et pas à pas.
 
+Page en ligne : https://nilebihan-boop.github.io/atelier-de-christian/
+
 ## Ce qu'il y a ici
 
 | Fichier | Contenu |
@@ -54,7 +56,7 @@ bash faire.sh
 - `v6p.py` et `plus8.js` : douze autres jeux (108 projets).
 - `v6q.py` : contreplaqué, acheté à l'épaisseur et jamais raboté.
 - `v6r.py` et `plus9.js` : douze projets pour le jardin, l'atelier, la cuisine et la maison (120 projets).
-- `v6s.py` : PDF pour tous. Avec le lien public, bouton vers la fiche déjà prête ; hors de Claude, téléchargement direct.
+- `v6s.py` : PDF pour tous. Avec le lien public, bouton vers la fiche déjà prête, ou vers GitHub Pages quand les cotes sont modifiées.
 - `ray.js` : liste la courbe la plus serrée de chaque pièce.
 - `g6.js` : contrôle des cotes et des assemblages.
 - `t5.js` à `t18.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée le carnet de réglage et les 120 fiches dans `fabrication/pdf/`.
