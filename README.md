@@ -7,7 +7,7 @@
 | Fichier | Contenu |
 | --- | --- |
 | `index.html` | Le logiciel : une seule page, à ouvrir dans un navigateur |
-| `cahier-atelier-48-projets.pdf` | Le cahier complet, 208 pages A4 |
+| `cahier-atelier-48-projets.pdf` | Le cahier complet, 212 pages A4 |
 | `fiches/` | Les 48 fiches PDF séparées, pour imprimer seulement les utiles |
 | `fabrication/` | Les fichiers qui servent à construire et à contrôler la page |
 
@@ -37,6 +37,8 @@ bash faire.sh
 - `v6a.py` : cotes réglables et corrections de chaque projet.
 - `v6b.py` : calcul en cascade et chaînes de cotes.
 - `v6c.py` : mise en page des fiches PDF.
+- `v6d.py` et `rayon.js` : réglages du tour Coronet Envoy et de la scie à ruban Sabre-300 (limites, vitesses, lames).
+- `ray.js` : liste la courbe la plus serrée de chaque pièce.
 - `g6.js` : contrôle des cotes et des assemblages.
 - `t5.js` à `t8.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée les 48 fiches dans `fabrication/pdf/`.
 - `cahier.py` : assemble ces fiches dans le cahier (Python, avec `pypdf`, `reportlab` et `pillow`).
