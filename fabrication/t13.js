@@ -1,0 +1,22 @@
+// Mini et maxi : chaque limite est contrôlée dans la vraie page, cote par cote, puis l'aide est parcourue.
+// node t13.js bornes|aide dossier [part total]
+const {chromium}=require('playwright'),fs=require('fs');const[,,mode,S,pa,tt]=process.argv;(async()=>{const b=await chromium.launch();const u='file://'+require('path').resolve('../index.html');
+const nv=async o=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').slice(0,200)));await p.route('**/jspdf*',r=>r.fulfill({path:'node_modules/jspdf/dist/jspdf.umd.min.js',contentType:'text/javascript'}));await p.goto(u);await p.waitForTimeout(400);return p};
+if(mode==='bornes'){const p=await nv({viewport:{width:1280,height:900}});await p.click('#t-plan');const ids=(await p.$$eval('#pick button',a=>a.map(x=>x.dataset.p))).filter((_,i)=>i%tt==pa);let n=0,mal=[],tm=0,lim=0;
+ for(const hu of['s','f'])for(const id of ids){await p.evaluate(([i,h])=>{document.querySelector(`[data-p=${i}]`).click();document.querySelector(`[name=hu][value=${h}]`).click()},[id,hu]);await p.waitForTimeout(210);
+  const r=await p.evaluate(()=>{const mal=[];let n=0,lim=0;const passe=()=>!document.querySelector('#etat').textContent.startsWith('Ne passe pas');
+   const L=[...document.querySelectorAll('#tbo tbody tr')].map(t=>({b:[...t.querySelectorAll('button')].map(x=>[x.dataset.k,+x.dataset.n]),t:t.querySelector('small').textContent,v:+t.children[2].textContent}));
+   for(const l of L){if(!l.b.length){mal.push('vide '+l.t);continue}const k=l.b[0][0],e=document.querySelector('#n'+k),pose=x=>{e.value=x;e.dispatchEvent(new Event('change',{bubbles:true}));return passe()&&+e.value===x};
+    for(const[s,x]of[[-1,l.b[0][1]],[1,l.b[1][1]]]){n++;if(!pose(x))mal.push(k+' '+x+' refusé');const d=s<0?+e.min:+e.max;if(x!==d){lim++;if(pose(x+s))mal.push(k+' '+(x+s)+' accepté')}}
+    e.value=l.v;e.dispatchEvent(new Event('change',{bubbles:true}))}
+   document.querySelector('#raz').click();return{mal,n,lim}});n+=r.n;lim+=r.lim;mal.push(...r.mal.map(x=>id+' '+hu+' '+x))}
+ console.log('limites contrôlées',n,'dont fixées avant la fin de plage',lim,'erreurs',mal.length,mal.slice(0,12))}
+else{for(const[nom,w,h]of[['tel',390,844],['ordi',1280,900]]){const p=await nv({viewport:{width:w,height:h},hasTouch:w<500});
+  for(const o of['projets','plan','bois','etapes','machines']){await p.click('#t-'+o);await p.click('#aideb');if(o==='projets')await p.screenshot({path:`${S}/a_${nom}_menu.png`});await p.click('[data-m=visite]');await p.waitForSelector('.bu');const L=[];
+   for(let i=0;i<30&&await p.$('.bu');i++){await p.waitForTimeout(60);const q=await p.evaluate(()=>{const b=document.querySelector('.bu').getBoundingClientRect(),t=document.querySelector('.trou').getBoundingClientRect();return{t:document.querySelector('.bu h3').textContent,hors:b.top<0||b.bottom>innerHeight||t.bottom<0||t.top>innerHeight,cache:Math.max(0,Math.min(b.bottom,t.bottom)-Math.max(b.top,t.top))/t.height}});L.push(q.t+(q.hors?' HORS':'')+(q.cache>.6?' CACHÉ':''));if(o==='plan'&&/Mini/.test(q.t))await p.screenshot({path:`${S}/a_${nom}_vis.png`});await p.click('.bu [data-v="1"]')}
+   console.log(nom,o,L.length,L.filter(x=>/HORS|CACHÉ/.test(x)))}
+  await p.click('#t-machines');await p.click('#aideb');await p.click('[data-m=toucher]');await p.evaluate(()=>document.querySelector('#tma').scrollIntoView({block:'center'}));await p.waitForTimeout(150);await p.evaluate(()=>[...document.querySelectorAll('.pt:not([hidden])')].pop().click());await p.waitForTimeout(150);await p.screenshot({path:`${S}/a_${nom}_tou.png`});await p.click('.ba button');
+  await p.click('#aideb');for(const q of['maxi','changer lame','imprimer','sauvegarde','xyzt']){await p.fill('#aideq',q);console.log(' ',q,'→',await p.$$eval('#aider summary',a=>a.slice(0,3).map(x=>x.firstChild.textContent)))}
+  await p.fill('#aideq','mini');await p.evaluate(()=>{document.querySelector('#aider details').open=true});await p.click('#aider [data-va]');console.log('  onglet',await p.$eval('#onglets [aria-selected=true]',e=>e.textContent),'largeur',await p.evaluate(()=>document.documentElement.scrollWidth));
+  await p.click('#t-plan');await (await p.$('#bornes')).screenshot({path:`${S}/a_${nom}_bor.png`});const a=await p.$$eval('#tbo td .b',x=>x.map(y=>y.dataset.k+y.dataset.n));await p.click('#tbo tbody tr:nth-child(2) td:last-child .b');await p.waitForTimeout(250);console.log('  maxi pris',a[3],await p.inputValue('#nD'),await p.textContent('#boD'))}}
+await b.close()})()
