@@ -1,0 +1,10 @@
+#!/bin/bash
+# Reconstruit ../index.html puis contrôle toutes les chaînes de cotes.
+set -eo pipefail
+cd "$(dirname "$0")"
+python3 v6a.py
+python3 v6b.py
+python3 v6c.py
+node g6.js geo
+node --check _all.js
+echo "Terminé : index.html reconstruit"

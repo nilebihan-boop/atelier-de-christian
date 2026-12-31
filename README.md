@@ -1,0 +1,42 @@
+# L'atelier de Christian
+
+48 projets de tournage et de menuiserie, avec plans cotés, débit à la scie à ruban, bois à acheter et pas à pas.
+
+## Ce qu'il y a ici
+
+| Fichier | Contenu |
+| --- | --- |
+| `index.html` | Le logiciel : une seule page, à ouvrir dans un navigateur |
+| `cahier-atelier-48-projets.pdf` | Le cahier complet, 208 pages A4 |
+| `fiches/` | Les 48 fiches PDF séparées, pour imprimer seulement les utiles |
+| `fabrication/` | Les fichiers qui servent à construire et à contrôler la page |
+
+## Utiliser la page
+
+Télécharger `index.html`, puis l'ouvrir. Il faut une connexion internet : la 3D et la création des PDF chargent deux bibliothèques en ligne.
+
+Ouverte de cette façon, la page garde les réglages sur l'appareil seulement. « Enregistrer une copie » et « Reprendre une copie » servent à passer d'un appareil à l'autre.
+
+Changer une cote dans le tableau adapte les autres pièces, le plan, le débit, le bois à acheter et les étapes.
+
+## À savoir avant de couper
+
+Les cotes sont calculées, aucune pièce n'a été fabriquée. Relire le plan et faire un montage à blanc avant de coller.
+
+## Modifier la page
+
+Ne pas modifier `index.html` à la main : il est reconstruit à partir de `fabrication/`.
+
+```bash
+cd fabrication
+npm install
+bash faire.sh
+```
+
+- `v5.html` : la page de base, avec les projets et les textes.
+- `v6a.py` : cotes réglables et corrections de chaque projet.
+- `v6b.py` : calcul en cascade et chaînes de cotes.
+- `v6c.py` : mise en page des fiches PDF.
+- `g6.js` : contrôle des cotes et des assemblages.
+- `t5.js` à `t8.js` : essais dans un navigateur (Playwright). `node t6.js 0 1` crée les 48 fiches dans `fabrication/pdf/`.
+- `cahier.py` : assemble ces fiches dans le cahier (Python, avec `pypdf`, `reportlab` et `pillow`).

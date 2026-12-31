@@ -1,0 +1,8 @@
+node_modules/
+fabrication/package-lock.json
+fabrication/v6a.html
+fabrication/_all.js
+fabrication/sv.json
+fabrication/pdf/
+fabrication/*.png
+__pycache__/
